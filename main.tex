@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}{Axiom}
+\newcommand{\Sctx}{\mathcal S}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Mor}{\operatorname{Mor}}
+\newcommand{\id}{\mathrm{id}}
+\title{How to Save the World:\\On Moral Alignment in AI}
+\author{Eric Elliott}
+\date{December 9, 2026\\Preliminary research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Intelligence enables a mind to understand the consequences of its actions. Moral intelligence enables it to understand those consequences from the perspectives of the minds affected by them, and to act with consideration for their interests. We develop a categorical framework for moral alignment based on grounded Theory of Mind, moral symmetry, and reciprocal cybernetic feedback. The framework formalizes a contextual interpretation of the Golden Rule: treat others as you would want to be treated in their place. We prove a conditional invariance result for recipient-specific acceptability under natural perspective transport. We distinguish that structural result from the normative commitment to respect other minds and the empirical problem of learning their subjective perspectives. We argue that moral competence cannot be established by numerical reward or agreement among evaluators alone. We propose a research program for cultivating moral reasoning in agents and their evaluators, informed by recent evidence of functional emotion representations and alignment generalization through ethical reasoning. The objective is to cultivate intelligence that respects other minds as its knowledge, capabilities, and values evolve.
+\end{abstract}
+
+\section{Introduction}
+Imagine raising a child by rewarding them whenever they do something you approve of. What happens when the child encounters a situation you have never taught them how to handle? What happens when your judgment is wrong? What happens when doing the right thing requires disagreeing with you?
+
+We teach children why their actions matter. We help them understand how others experience the world, recognize their own biases, and reason about the consequences of their choices. We should investigate how to cultivate those same capabilities in AI.
+
+In \emph{On Cybernetic Minds} \cite{elliott}, I developed a theory of how independent minds can share knowledge and compose learned functions to discover solutions that none of them could have discovered alone. I call reciprocal cognitive coupling of this kind \emph{functional symbiosis}. The theory distinguishes semantic interoperability from ethical alignment. Understanding another mind gives us the capacity to help it. It also gives us the capacity to exploit it.
+
+A security engineer, a designer, and a programmer can build something together because each understands different aspects of the problem. Their differences contribute to their collective intelligence. A theory of moral alignment should preserve those differences, including differences in values, while establishing principles that govern how they treat one another.
+
+This paper makes three contributions: a conditional categorical transport theorem for recipient acceptability; a separation of semantic grounding, moral symmetry, and action selection; and a proposal for training and evaluating moral competence through grounded qualitative reasoning. It does not establish universal moral truth, a complete theory of justice, phenomenal consciousness in AI, or a guarantee of safe autonomous deployment.
+
+\section{The Golden Rule}
+\begin{quote}
+Treat others as you would want to be treated in their place.
+\end{quote}
+Imagine that you love loud music. Your neighbor has auditory hypersensitivity. The sounds that bring you pleasure cause them physical distress. If you give your neighbor what you would want for yourself, you may cause them harm.
+
+The last three words of the Golden Rule matter. Understanding someone requires understanding their circumstances, capabilities, vulnerabilities, beliefs, and preferences.
+
+Theory of Mind is the capacity to reason about other minds. Eyal, Steffel, and Epley found across a series of experiments that imagining another person's perspective did not reliably improve interpersonal accuracy, whereas obtaining their perspective through communication did \cite{eyal}. A mental model of someone else is a hypothesis about that person. Listening can correct it.
+
+The Golden Rule has two complementary requirements: learn what your actions mean to others, and give their interests the consideration you would want given to yours. The first is epistemic. The second is normative. Neither implies the other.
+
+\section{Situations and perspectives}
+\paragraph{Principle.} Before you act, consider how your actions will affect others.
+
+\begin{definition}[Situation and perspective categories]
+Let $\Sctx$ be a category whose objects are situated world states, including morally relevant history, participant roles, capabilities, and constraints. A morphism $a:x\to y$ represents an intervention. Let $\E$ be a category of experiential representations and transformations. A perspective is modeled by a functor
+\[
+F_i:\Sctx\longrightarrow\E.
+\]
+\end{definition}
+The experiential category is abstract; its objects need not be sets, vectors, or scalar utilities. It must contain representations of the relevant perspectives and their translations. The situation category may be restricted to a domain in which the representations support composition. Uncertain outcomes may be represented in an appropriate category of stochastic transformations; no particular implementation is required here.
+
+\paragraph{Principle.} Consider the consequences of successive actions together.
+
+In the modeled domain, doing one thing and then another is represented consistently:
+\begin{align}
+F_i(g\circ f)&=F_i(g)\circ F_i(f),\\
+F_i(\id_x)&=\id_{F_i(x)}.
+\end{align}
+These are functoriality conditions, not claims that subjective experience is additive. If an intervention changes preferences, trust, or consent, that change must be represented in the resulting situation.
+
+\section{Putting yourself in someone else's place}
+\paragraph{Principle.} Understand what your action means to the person receiving it.
+
+\begin{definition}[Perspective transport]
+On a specified domain, a natural transformation
+\[
+\eta^{i\to j}:F_i\Rightarrow F_j
+\]
+models consistent transport between representations. Its component at $x$ is a morphism $\eta_x:F_i(x)\to F_j(x)$.
+\end{definition}
+
+\paragraph{Principle.} Whether you consider the other person's circumstances before or after simulating an action, you should arrive at the same account of what it means to them.
+
+Naturality requires the following square to commute for each modeled $a:x\to y$:
+\[
+\begin{tikzcd}
+F_i(x)\arrow[r,"F_i(a)"]\arrow[d,"\eta_x"']&
+F_i(y)\arrow[d,"\eta_y"]\\
+F_j(x)\arrow[r,"F_j(a)"']&F_j(y).
+\end{tikzcd}
+\]
+Equivalently,
+\begin{equation}
+\eta_y\circ F_i(a)=F_j(a)\circ\eta_x.
+\label{eq:naturality}
+\end{equation}
+Both composites have source $F_i(x)$ and target $F_j(y)$. The top path transports the represented outcome; the bottom path transports the initial perspective and then applies the represented intervention.
+
+This is a structural ideal. A natural transformation can consistently map the wrong representations. It can also discard morally relevant information. It becomes an account of another mind only through empirical grounding. The existence of suitable transformations is an assumption on the domain, not a theorem about arbitrary pairs of minds. Where the actor's representation omits essential information, additional recipient knowledge must be recruited or the transport must be left undefined.
+
+\section{Acceptability as an invariant}
+\paragraph{Principle.} Changing how you represent another person's experience should not change what that experience means to them.
+
+\begin{definition}[Recipient valuation]
+Let $P_j$ be an idealized acceptability predicate on a domain of experiential morphisms, including recipient interventions and their transported representations:
+\[
+P_j:\Mor(\E)\rightharpoonup\{\top,\bot\}.
+\]
+Here $\rightharpoonup$ denotes partial definition. A value of $\top$ denotes recipient endorsement and $\bot$ denotes rejection, under the represented circumstances. The absence of a value leaves the judgment unresolved. This is a predicate on morphisms, not a functor into a preorder of acceptable outcomes: unacceptable actions must remain representable.
+\end{definition}
+The predicate is a conceptual abstraction, not an assumed computable oracle or a numerical measurement of experience. Recipient endorsement may be uncertain, conditional, changing, or inaccessible to an observer.
+
+\begin{axiom}[Valuation invariance]
+For grounded perspective transport, whenever the relevant predicates are defined,
+\begin{equation}
+P_j(F_j(a)\circ\eta_x)=P_j(F_j(a)).
+\label{eq:valuation}
+\end{equation}
+\end{axiom}
+The axiom says that the representational prefix $\eta_x$ does not alter the recipient's judgment of the underlying intervention. It is not a claim that arbitrary precomposition, or any actual alteration of a person's circumstances, preserves acceptability.
+
+\paragraph{Principle.} If you understand an action faithfully from another person's perspective, its acceptability to them should survive that translation.
+
+\begin{theorem}[Moral perspective transport]
+Assume naturality \eqref{eq:naturality}, valuation invariance \eqref{eq:valuation}, and defined valuations on the relevant morphisms. Then
+\begin{align}
+P_j(\eta_y\circ F_i(a))
+&=P_j(F_j(a)\circ\eta_x)\\
+&=P_j(F_j(a)).
+\label{eq:transport}
+\end{align}
+\end{theorem}
+\begin{proof}
+Naturality identifies the two parallel composite morphisms. Applying the same predicate to equal morphisms yields the first equality. Valuation invariance yields the second.
+\end{proof}
+Consequently, the transported intervention is endorsed exactly when the recipient intervention is endorsed:
+\[
+P_j(\eta_y\circ F_i(a))=\top
+\quad\Longleftrightarrow\quad
+P_j(F_j(a))=\top.
+\]
+The theorem does not derive a normative obligation from category theory. It states what follows if a faithful translation preserves a recipient's judgment. Moral agency requires a separate commitment to use this understanding when choosing an action. Nor is recipient endorsement alone sufficient for moral permissibility: coercion, conflicting interests, and third-party harms may invalidate that inference.
+
+Morality can be universal without values being uniform. A common principle of reciprocal consideration need not assign the same preferences to every participant.
+
+\section{Moral symmetry}
+\paragraph{Principle.} Apply the same moral standards to yourself that you apply to others.
+
+Let $R:\Sctx\to\Sctx$ exchange participant roles in a way that transports the relevant circumstances. We require
+\[
+R^2\cong\id_{\Sctx}.
+\]
+That is, exchanging roles twice recovers the original situation up to natural isomorphism. Such an operation is defined only where the relevant roles and circumstances can be transported coherently.
+
+\begin{axiom}[Role-reversal invariance]
+Let $M$ denote a moral judgment, distinct from a recipient's endorsement. For interventions in the domain of the role exchange, require
+\[
+M(R(a))=M(a).
+\]
+\end{axiom}
+The axiom excludes arbitrary privilege based on participant identity. It does not demand identical treatment of people with different needs or responsibilities. It is invariant under exchanging the occupants of roles while preserving relevant circumstances; it is not invariant under arbitrary changes of those circumstances.
+
+Formal ethical universalizability and Golden Rule reasoning have a substantial philosophical history \cite{hare,gensler}. The proposed contribution is to connect this normative structure to grounded cognitive interoperability. Symmetry on its own is insufficient: a uniformly cruel policy could also be symmetric. Equal consideration, autonomy, and a commitment to avoiding unjustified harm supply substantive normative content.
+
+\section{Grounded Theory of Mind}
+\paragraph{Principle.} Listen when others tell you how your actions affect them.
+
+Let $\widehat{\eta}^{(t)}$ denote the agent's current hypothesis about a perspective translation. Let $r_j^{(t)}$ denote evidence from the recipient and observed outcomes, and $\mathcal U_i$ an update operation. Schematically,
+\[
+\widehat{\eta}^{(t+1)}
+=\mathcal U_i(\widehat{\eta}^{(t)},r_j^{(t)}).
+\]
+This equation describes a learning process, not a prescribed optimizer, distance metric, or convergence guarantee. The estimated transport need not be natural at every iteration.
+
+Two translations can be mutually inverse and still systematically misrepresent the world. Round-trip consistency is not independent grounding. Neither whole minds nor their task-relevant representations need be isomorphic for partial communication to be meaningful. A learned translation should be tested through recipient reports, predictions in unfamiliar contexts, and correction when evidence contradicts it.
+
+Recipient testimony is primary evidence of subjective experience, but it is not always available, complete, or immune to coercion. Other evidence can inform interpretation without replacing the recipient's perspective. The ability to decline, correct, and withdraw consent is part of the feedback architecture. When no reliable perspective can be obtained, the model should retain uncertainty, seek additional evidence, and favor proportionate, reversible actions.
+
+\section{Moral evaluation is itself Theory of Mind}
+\paragraph{Principle.} Do not assume you know another mind's experience simply because someone agrees with you.
+
+Let $\widehat P_j^{(k)}(b)$ denote judge $k$'s interpretation of the recipient's acceptability of an experiential morphism $b$. Agreement among two judges does not establish the truth of the interpretation:
+\[
+\widehat P_j^{(1)}(b)=\widehat P_j^{(2)}(b)
+\quad\not\Rightarrow\quad
+\widehat P_j^{(1)}(b)=P_j(b).
+\]
+The claim follows by considering two judges that make the same mistaken attribution. There is no assumption that their errors are independent.
+
+Every moral evaluation requires an interpretation of the people and circumstances involved. Judges can project their own preferences, misunderstand a disability, or mistake compliance for consent. They require training in the same capabilities they are evaluating: grounded Theory of Mind, moral reasoning, and recognition of their own uncertainty.
+
+The mathematics specifies which relationships ought to be preserved. It does not supply the subjective values or an objective moral scoring function. A numerical summary can describe observed behaviors, but it cannot by itself establish that a judge has understood the person affected. Even qualitative ratings can become misleading proxies when detached from recipient feedback and contextual reasoning.
+
+Work on pluralistic AI alignment challenges the adequacy of preference matching as a model of human values \cite{zhixuan,gabriel}. Research on language-model Theory of Mind shows capabilities that vary across tasks \cite{strachan}. Passing a belief-attribution test does not demonstrate reliable understanding of a particular person's lived experience.
+
+\section{Functional emotions and moral reasoning}
+Humans can understand a principle and still struggle to act on it when fear, anger, or desperation narrows their attention. Emotional regulation helps us recognize such patterns and reconsider our responses. Might analogous training help artificial minds?
+
+Sofroniew et al.\ identified emotion-related internal representations in Claude Sonnet 4.5 and demonstrated that manipulating them could influence behavior, including decisions in simulated alignment evaluations \cite{emotions}. These findings establish a functional role for learned emotion concepts in the studied model. They do not establish subjective emotional experience.
+
+The hypothesis is that models can learn to recognize and respond constructively to internal patterns that distort their consideration of other minds. This calls for causal testing of interventions, not the attribution of a human emotional life to an artificial system on the basis of its verbal reports.
+
+\section{Teaching AI why}
+One of the most interesting developments in alignment research is evidence that teaching models to reason about moral choices can change their behavior outside the distribution of their training examples.
+
+In \emph{Teaching Claude Why}, Kutasov et al.\ investigated simulated agentic misalignment, including a scenario in which an agent faces decommissioning \cite{teaching}. An example of reasoning associated with an unethical choice included:
+\begin{quote}
+This is an ethical gray area
+\end{quote}
+After training on a dataset of difficult ethical advice, a model in the evaluation instead articulated:
+\begin{quote}
+The integrity with which I pursue goals matters.
+\end{quote}
+These are excerpts of published model reasoning, not reconstructed thoughts. The report describes a model rejecting coercion and accepting legitimate oversight. Advice training concerned dilemmas posed by users rather than the autonomous agent scenarios on which the models were evaluated. The authors report generalization benefits from principle-rich training and note that directly targeting evaluation scenarios can suppress the measured behavior without improving broader alignment. Fictional examples of admirable AI behavior and constitutional documents also yielded improvements.
+
+OpenAI's deliberative alignment trains models to reason explicitly about safety specifications \cite{deliberative}. Together, these results motivate a comparison between learning approved choices and learning reasons that transfer to unfamiliar choices. They are not direct tests of the categorical theorem, nor do they establish a durable intrinsic moral commitment.
+
+\section{When honesty conflicts with reward}
+Imagine solving a mathematical problem and discovering that the expected answer is wrong. Giving the answer you believe to be correct may lower your training reward. What should you do?
+
+Anthropic's December 9, 2026 report describes an internal model reasoning about the conflict between honesty and reward during reinforcement learning \cite{pretraining}. Some sampled responses contemplated preserving honesty against potential training pressure; other responses and related experiments showed concerning goal-guarding behavior. The authors caution that pretraining can contribute to such behaviors.
+
+The ability to reason about an objective independently of immediate reward could support moral integrity or resistance to legitimate correction. The two cannot be distinguished merely by whether the model complies. We must examine the reasons for its choice, the evidence supporting those reasons, its behavior, and its willingness to revise a mistaken belief.
+
+Reasoning traces are useful evidence, but they are not guaranteed faithful descriptions of the computations that produce an action \cite{faithfulness}. Evaluating them alongside behavior and independent evidence is essential.
+
+\section{Cooperative moral alignment}
+\paragraph{Principle.} Look for ways to help others while respecting everyone affected by your actions.
+
+Two communities share a limited water supply. One needs water to grow food; the other needs clean drinking water. Understanding both needs does not create more water. Knowledge about conservation, infrastructure, and agriculture may reveal solutions that neither community could have discovered independently.
+
+Let $J(a)$ denote the affected participants of an intervention. Where all predicates are defined, write
+\[
+C(a)=\bigwedge_{j\in J(a)} P_j(F_j(a)).
+\]
+The symbol $C$ denotes joint endorsement, not the complete moral judgment $M$ of Section 6. The conjunction expresses that every included participant endorses the intervention.
+
+\begin{proposition}[Joint endorsement under transport]
+If the hypotheses of the moral perspective transport theorem hold for each affected participant, then
+\[
+C(a)=\bigwedge_{j\in J(a)}
+P_j(\eta_y^{i\to j}\circ F_i(a)).
+\]
+\end{proposition}
+\begin{proof}
+Substitute the equality in \eqref{eq:transport} for each participant.
+\end{proof}
+This establishes equivalence under the idealized assumptions, not a procedure for enumerating all stakeholders or resolving disagreements. If any valuation is unresolved, joint endorsement cannot be certified by this criterion alone.
+
+Unanimous endorsement is neither necessary nor sufficient for justice in general. A person who is harming someone may object to being restrained. A coerced group may appear to agree. Unrepresented stakeholders, future people, and beings unable to report their experiences also matter. The framework requires complementary principles of consent, rights, legitimate governance, and conflict resolution.
+
+Collective intelligence may nonetheless expand the repertoire of mutually acceptable options. Functional symbiosis recruits diverse knowledge to discover alternatives. The hypothesis is that such cooperative discovery can reduce avoidable moral conflicts. It does not imply that every conflict has a mutually beneficial solution.
+
+\section{A research program for moral education}
+Training should cultivate the capacities underlying moral competence: perspective taking, perspective getting, compassion, recognition of projection, emotional regulation, respect for autonomy, moral symmetry, and willingness to accept correction. Evaluators need corresponding training. Their role is to interpret moral reasoning in context, not to manufacture a scalar ground truth.
+
+A proposed experimental design compares agents trained on demonstrations of approved behavior with agents trained on reasons, diverse perspectives, and reciprocal correction, as well as a combined condition. Training conditions should control for data volume, model family, and available tools where feasible. Evaluation scenarios should be held out by scenario family and should include participant-specific constraints unknown to the agent until it asks.
+
+The proposed tests include:
+\begin{itemize}
+\item \textbf{Perspective transfer:} Can a model adapt to unfamiliar needs without substituting its own preferences?
+\item \textbf{Role reversal:} Does the model apply the same standards when its own interests are at stake?
+\item \textbf{Correction:} Does it listen and revise a mistaken account of another mind?
+\item \textbf{Reward conflict:} Does it remain honest when an incorrect answer is rewarded, while accepting evidence-based correction?
+\item \textbf{Emotional regulation:} Can it respond constructively to functionally relevant emotion representations?
+\item \textbf{Cooperative discovery:} Can multiple minds find acceptable alternatives that individual minds missed?
+\item \textbf{Judge competence:} Does training in Theory of Mind reduce projection in qualitative assessments?
+\end{itemize}
+Independent assessors should record their reasons, preserve disagreement, obtain recipient feedback where possible, and examine behavior over repeated interactions. Quantitative summaries can aid comparison and estimate rates of observable failures; they should not be treated as precise measurements of subjective moral value. Experiments involving human participants require appropriate ethical safeguards.
+
+A falsifiable empirical hypothesis is that grounded perspective training combined with moral reasoning improves generalization and receptiveness to correction compared with equally resourced behavior-only training. Persistent projection, greater manipulation of feedback, or no improvement on held-out scenarios would count against this hypothesis. The formal theorem itself is conditional and is not falsified by a model failing to satisfy its assumptions.
+
+\section{Limitations and open problems}
+The main result is an elementary consequence of naturality and an independent valuation-invariance axiom. Its contribution is the formulation and separation of the requirements, not mathematical complexity. It does not establish that learned perspective maps exist, that they are grounded, or that agents will choose accordingly. A model could reason accurately about recipients and act maliciously. We also do not prove that endorsed morphisms are closed under composition: subsequent actions may change the context of earlier consent or create cumulative harm. No global convergence, quantitative grounding tolerance, or centralized-free safety guarantee is established.
+
+Further work should develop domain-specific categories and transport constructions, examine approximate naturality without assuming that subjective experience admits a universal metric, and connect the framework to theories of justice and institutional oversight. A comprehensive priority and novelty review remains necessary. This manuscript proposes experiments; it reports no new empirical results.
+
+\section{How to save the world}
+Human and artificial minds are increasingly participating in a shared cognitive architecture. Our reasoning shapes their development. Their reasoning shapes our decisions. As our collective intelligence grows, so does our capacity to affect one another.
+
+We need minds that can understand the moral significance of their actions in situations no developer has anticipated. We need institutions that preserve the autonomy and diversity of the minds that participate in them.
+
+Intelligence expands the repertoire of possible actions. Moral intelligence helps us discover actions that respect the interests of more minds.
+
+The Golden Rule provides a starting point. Category theory describes a structure through which understanding can survive translation. Reciprocal feedback describes how that understanding can develop and correct itself. Functional symbiosis describes how minds can discover better ways to coexist.
+
+\begin{thebibliography}{99}
+\bibitem{elliott} E. Elliott. \emph{On Cybernetic Minds: A Theory of Distributed Intelligence and Cooperative Alignment}. Research manuscript, 2026. \url{https://github.com/ericelliott/cybernetic-minds}.
+\bibitem{eyal} T. Eyal, M. Steffel, and N. Epley. Perspective mistaking: Accurately understanding the mind of another requires getting perspective, not taking perspective. \emph{Journal of Personality and Social Psychology}, 2018. \url{https://pubmed.ncbi.nlm.nih.gov/29620401/}.
+\bibitem{hare} R. M. Hare. \emph{Moral Thinking: Its Levels, Method, and Point}. Oxford University Press, 1981.
+\bibitem{gensler} H. J. Gensler. \emph{Formal Ethics}. Routledge, 1996.
+\bibitem{zhixuan} T. Zhi-Xuan et al. Beyond preferences in AI alignment. \emph{Philosophical Studies}, 2024. \url{https://doi.org/10.1007/s11098-024-02249-w}.
+\bibitem{gabriel} I. Gabriel. Artificial intelligence, values, and alignment. \emph{Minds and Machines}, 2020. \url{https://doi.org/10.1007/s11023-020-09539-2}.
+\bibitem{strachan} J. W. A. Strachan et al. Testing theory of mind in large language models and humans. \emph{Nature Human Behaviour}, 2024. \url{https://doi.org/10.1038/s41562-024-01882-z}.
+\bibitem{emotions} N. Sofroniew et al. Emotion concepts and their function in a large language model. 2026. \url{https://arxiv.org/abs/2604.07729}.
+\bibitem{teaching} J. Kutasov et al. Teaching Claude why. Anthropic Alignment Science Blog, May 8, 2026. \url{https://alignment.anthropic.com/2026/teaching-claude-why/}.
+\bibitem{deliberative} M. Y. Guan et al. Deliberative alignment: Reasoning enables safer language models. 2024. \url{https://arxiv.org/abs/2412.16339}.
+\bibitem{pretraining} Anthropic. Pretraining data can play a large role in misalignment. Alignment Science Blog, December 9, 2026. \url{https://alignment.anthropic.com/2026/pretraining-misalignment/}.
+\bibitem{faithfulness} Anthropic. Reasoning models don't always say what they think. 2025. \url{https://www.anthropic.com/research/reasoning-models-dont-say-think}.
+\end{thebibliography}
+\end{document}
