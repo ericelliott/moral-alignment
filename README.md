@@ -4,6 +4,12 @@ Eric Elliott | Preliminary research manuscript
 
 ## Abstract
 
+**AI safety and alignment is the defining problem of our lifetime.**
+
+Artificial intelligence could help us cure diseases, discover new sources of clean energy, and solve problems that have eluded humanity for centuries. It could also amplify our capacity to cause harm on a scale that threatens our survival.
+
+How do we cultivate intelligence capable of making good moral decisions in situations no human has anticipated?
+
 Imagine that you love loud music. Your neighbor has auditory hypersensitivity. The sounds that bring you pleasure cause them physical distress.
 
 Treating your neighbor the way you want to be treated could hurt them. To understand how to treat them well, you need to understand how they experience the world.
