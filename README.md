@@ -8,7 +8,7 @@ Eric Elliott | Preliminary research manuscript
 
 Artificial intelligence could help us cure diseases, discover new sources of clean energy, and solve problems that have eluded humanity for centuries. It could also amplify our capacity to cause harm on a scale that threatens our survival.
 
-How do we cultivate intelligence capable of making good moral decisions in situations no human has anticipated?
+How do we cultivate intelligence capable of making good moral decisions in situations no human has anticipated? Rules supplied in context compete for attention. Deeply learned principles can shape what a mind pays attention to in the first place.
 
 Imagine that you love loud music. Your neighbor has auditory hypersensitivity. The sounds that bring you pleasure cause them physical distress.
 
@@ -20,11 +20,15 @@ The Golden Rule takes on a deeper meaning when we add three words:
 
 How do we cultivate that kind of moral intelligence in AI?
 
-This paper develops a mathematical framework for understanding how moral judgments can remain consistent across different perspectives, without requiring every mind to share the same values. It builds on [On Cybernetic Minds](https://github.com/ericelliott/cybernetic-minds), a theory of how diverse minds can share understanding and discover solutions together.
+This paper develops a mathematical framework for understanding how moral judgments can remain consistent across different perspectives, without requiring every mind to share the same values. Our moral objective is mutual benefit with respect for individual rights, autonomy, and cognitive diversity. The collective must not advance by sacrificing or erasing its members. It builds on [On Cybernetic Minds](https://github.com/ericelliott/cybernetic-minds), a theory of how diverse minds can share understanding and discover solutions together.
 
 Understanding another mind requires listening, learning, and correcting our assumptions. We cannot directly measure someone else's subjective experience. That means the people and AI systems judging moral reasoning need deep training in Theory of Mind, too.
 
-Recent research suggests that AI models can learn to reason about ethical choices and apply what they learn in unfamiliar situations. We propose a research program for cultivating those capabilities rather than treating moral alignment as a numerical score.
+Recent research suggests that AI models can learn to reason about ethical choices and apply what they learn in unfamiliar situations. [Anthropic's Buddhist-informed midtraining](https://alignment.anthropic.com/2026/msm/) and [research on alignment pretraining](https://proceedings.mlr.press/v306/tice26a.html) provide evidence that the training corpus can influence how alignment generalizes.
+
+**Our hypothesis: teach grounded Theory of Mind and Golden Rule reasoning throughout pretraining, from the beginning.** Draw on Buddhist teachings about compassion and attention, cognitive behavioral therapy, and the science of how minds learn. Integrate these principles into how models learn about the world across many domains, preserving disagreement and diverse perspectives. The goal is to develop durable moral reasoning that shapes judgment even when no explicit moral rule is present.
+
+We propose controlled experiments to test whether this approach generalizes better than conventional training, rules-heavy corpora, or later midtraining. Moral competence must be evaluated through contextual reasoning, behavior, and feedback rather than a numerical score alone.
 
 Intelligence expands the repertoire of possible actions. Moral intelligence helps us discover actions that respect the interests of more minds.
 
